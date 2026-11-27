@@ -2,9 +2,9 @@ title: Imno Game Studio
 description: Jogos mobile do Imno Game Studio / Mobile games by Imno Game Studio
 lang: pt-BR
 
-# Enquanto o site está em caioedut.github.io/imno-games-studio. Com o domínio próprio no ar
-# (arquivo CNAME), deixe vazio: baseurl: ""
-baseurl: /imno-games-studio
+# Vazio porque o site roda no domínio próprio (arquivo CNAME). Se um dia voltar para
+# caioedut.github.io/imno-games-studio, use: baseurl: /imno-games-studio
+baseurl: ""
 
 markdown: kramdown
 exclude:

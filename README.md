@@ -36,12 +36,12 @@ Fica na raiz do site, e o AdMob só o encontra na raiz do **domínio do site do 
 editor do AdMob vale para todos os jogos. Depois de publicar, o AdMob leva até alguns dias para
 verificar (Apps > app > "app-ads.txt").
 
-## Domínio próprio
+## Domínio
 
-1. No DNS do domínio, crie um registro **CNAME** do subdomínio escolhido para `caioedut.github.io`.
-2. Crie o arquivo `CNAME` na raiz com o subdomínio (só o nome, uma linha) e deixe
-   `baseurl: ""` no `_config.yml`.
-3. Em Settings > Pages do repositório, confira o domínio e marque "Enforce HTTPS" quando liberar.
+O site roda em **games.caioedut.com** (CNAME no DNS do `caioedut.com`, apontando para
+`caioedut.github.io`; arquivo `CNAME` na raiz; `baseurl: ""` no `_config.yml`). Para trocar de
+domínio: crie o CNAME novo no DNS, troque o conteúdo do arquivo `CNAME`, ajuste em Settings > Pages
+e atualize os endereços nos apps e nas lojas.
 
 ## Testar
 
