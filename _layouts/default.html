@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign app = site.data.apps[page.app] %}
+  <title>{% if page.title %}{% if app %}{{ app.name }} · {% endif %}{{ page.title }} · {% endif %}{{ site.data.studio.name }}</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var m = location.hash.match(/^#(pt|en)$/);
+      var l = m ? m[1] : (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+      d.setAttribute('data-lang', l);
+    })();
+  </script>
+</head>
+<body{% if app %} style="--accent: {{ app.color }}"{% endif %}>
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.data.studio.name }}</a>
+    <nav class="lang" aria-label="Idioma / Language">
+      <a href="#pt" data-lang-set="pt">PT</a>
+      <a href="#en" data-lang-set="en">EN</a>
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+  <footer>
+    <span>{{ site.data.studio.name }}</span>
+    <a href="mailto:{{ site.data.studio.email }}">{{ site.data.studio.email }}</a>
+  </footer>
+  <script>
+    document.querySelectorAll('[data-lang-set]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.documentElement.setAttribute('data-lang', a.getAttribute('data-lang-set'));
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      var m = location.hash.match(/^#(pt|en)$/);
+      if (m) document.documentElement.setAttribute('data-lang', m[1]);
+    });
+  </script>
+</body>
+</html>

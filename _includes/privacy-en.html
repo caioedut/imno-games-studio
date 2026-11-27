@@ -1,0 +1,38 @@
+<h1>Privacy Policy — {{ app.name }}</h1>
+<p class="updated">Last updated: {{ app.updated.privacy.en }}</p>
+<p>{{ app.name }} ("{{ app.store_name.en }}") is {{ app.kind.en }}, published by {{ studio.name }}. This policy explains what data we use and why.</p>
+
+<h2>Data we collect</h2>
+<ul>
+  {% if f.anonymous_account %}<li><strong>Account and progress:</strong> when you open the app, we create an anonymous account. We store an identifier, {{ app.progress.en }}, so you can pick up where you left off and restore your game.</li>{% endif %}
+  {% if f.social_login %}<li><strong>Sign in with Apple or Google (optional):</strong> if you link your account, we receive the identifier and, depending on your choice, the name and email provided by the provider. We use it only to keep your account and progress.</li>{% endif %}
+  {% if f.purchases or f.subscription %}<li><strong>Purchases and subscription:</strong> processed by Apple or Google. We use RevenueCat to validate purchases{% if f.subscription %} and unlock the subscription{% endif %}. We do not have access to your card details.</li>{% endif %}
+  {% if f.ads %}<li><strong>Ads:</strong> the app shows rewarded ads from Google AdMob, which may use the device advertising identifier. On iOS we only ask for this with your permission (App Tracking Transparency). You can play normally if you decline.</li>{% endif %}
+  {% if f.photos %}<li><strong>Photos:</strong> the app only saves {{ app.photos_what.en }} to your gallery, when you ask. We do not read your photos.</li>{% endif %}
+  {% if f.notifications %}<li><strong>Notifications:</strong> the reminder is local, on your device.</li>{% endif %}
+</ul>
+
+<h2>Who we share data with</h2>
+<p>We use the services below. We do not sell your data.</p>
+<ul>
+  {% if f.anonymous_account %}<li>Supabase: account and progress storage.</li>{% endif %}
+  {% if f.purchases or f.subscription %}<li>RevenueCat: purchases.</li>{% endif %}
+  {% if f.ads %}<li>Google AdMob: ads.</li>{% endif %}
+  {% if f.social_login or f.purchases or f.subscription %}<li>Apple and Google: sign-in and app stores.</li>{% endif %}
+</ul>
+
+<h2>Your rights</h2>
+<ul>
+  <li><strong>Delete your account:</strong> in the app, go to {{ app.profile_path.en }} and tap "{{ app.delete_label.en }}". We erase your progress and your account. See <a href="{{ '/' | append: app.slug | append: '/delete-account/' | relative_url }}">how to delete your account and data</a>.</li>
+  <li><strong>Other requests</strong> (access, correction, questions): contact us at the email below.</li>
+</ul>
+
+<h2>Children</h2>
+{% if f.all_ages %}<p>{{ app.name }} is a game for all audiences. We do not knowingly collect personal data from children beyond the anonymous account identifier. If you believe a child has provided personal data, contact us so we can remove it.</p>
+{% else %}<p>{{ app.name }} is not directed at children under 13 and we do not knowingly collect personal data from them. If you believe a child has provided personal data, contact us so we can remove it.</p>{% endif %}
+
+<h2>Changes</h2>
+<p>We may update this policy. The date at the top shows the latest version.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:{{ studio.email }}">{{ studio.email }}</a></p>

@@ -1,0 +1,17 @@
+---
+layout: default
+title: Jogos
+---
+{% assign langs = 'pt,en' | split: ',' %}{% for lang in langs %}
+<section class="doc l l-{{ lang }}" lang="{{ lang }}">
+  <h1>{{ site.data.studio.name }}</h1>
+  <p class="lead">{% if lang == 'pt' %}Jogos mobile para relaxar e se divertir.{% else %}Mobile games to relax and have fun.{% endif %}</p>
+  <h2>{% if lang == 'pt' %}Nossos jogos{% else %}Our games{% endif %}</h2>
+  <ul class="apps">
+    {% for entry in site.data.apps %}{% assign a = entry[1] %}
+    <li><a class="card" href="{{ '/' | append: a.slug | append: '/' | relative_url }}"><strong>{{ a.name }}</strong><span>{{ a.tagline[lang] }}</span></a></li>
+    {% endfor %}
+  </ul>
+  <p>{% if lang == 'pt' %}Contato:{% else %}Contact:{% endif %} <a href="mailto:{{ site.data.studio.email }}">{{ site.data.studio.email }}</a></p>
+</section>
+{% endfor %}

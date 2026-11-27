@@ -1,0 +1,16 @@
+<h1>Excluir conta e dados — {{ app.name }}</h1>
+<p>Você pode apagar a sua conta do {{ app.name }} e os dados dela a qualquer momento.</p>
+
+<h2>Pelo app (mais rápido)</h2>
+<ol>
+  <li>Abra o {{ app.name }}.</li>
+  <li>Vá em {{ app.profile_path.pt }}.</li>
+  <li>Toque em "{{ app.delete_label.pt }}" e confirme.</li>
+</ol>
+
+<h2>O que é apagado</h2>
+<p>Apagamos o seu progresso, {{ app.virtual_items.pt }} e a sua conta, inclusive o vínculo com Apple ou Google, se houver. Não dá para desfazer.</p>
+{% if f.purchases or f.subscription %}<p>Compras feitas na Apple ou no Google continuam nos registros dessas lojas, e excluir a conta não cancela assinaturas: cancele pela loja (veja o <a href="{{ '/' | append: app.slug | append: '/support/' | relative_url }}">suporte</a>).</p>{% endif %}
+
+<h2>Sem acesso ao app</h2>
+<p>Se não consegue abrir o app, escreva para <a href="mailto:{{ studio.email }}?subject={{ app.name | uri_escape }}%20-%20Excluir%20conta">{{ studio.email }}</a> dizendo qual é o app e, se você entrou com Apple ou Google, o e-mail dessa conta. Contas anônimas (sem login) só podem ser excluídas pelo próprio app, pois não temos como confirmar quem é o dono.</p>

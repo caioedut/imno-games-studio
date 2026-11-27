@@ -1,0 +1,32 @@
+<h1>Termos de Uso — {{ app.name }}</h1>
+<p class="updated">Última atualização: {{ app.updated.terms.pt }}</p>
+<p>Ao usar o {{ app.name }}, você concorda com estes termos. O app é publicado pelo {{ studio.name }}.</p>
+
+<h2>O jogo</h2>
+<p>O {{ app.name }} é {{ app.kind.pt }}. {{ app.terms_game.pt }}</p>
+
+{% if f.purchases %}<h2>{{ app.virtual_items.pt | capitalize }}</h2>
+<p>{{ app.virtual_items.pt | capitalize }} são itens virtuais do jogo, sem valor em dinheiro, que não podem ser trocados nem transferidos. As compras são definitivas e seguem as regras de reembolso da Apple App Store e da Google Play.</p>{% endif %}
+
+{% if f.subscription %}<h2>Assinatura {{ app.club_name.pt }}</h2>
+<ul>
+  <li>A assinatura tem renovação automática, mensal ou anual. Os preços aparecem no app antes da compra.</li>
+  {% if f.trial_days %}<li>O plano anual pode incluir {{ f.trial_days }} dias grátis para novos assinantes. Se você não cancelar antes do fim do período grátis, a cobrança é feita automaticamente.</li>{% endif %}
+  <li>O pagamento é cobrado na sua conta da Apple ou do Google na confirmação da compra. A assinatura renova sozinha, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual.</li>
+  <li>Para gerenciar ou cancelar: nos Ajustes da sua conta Apple (Assinaturas) ou na Google Play (Pagamentos e assinaturas). Excluir o app não cancela a assinatura.</li>
+</ul>{% endif %}
+
+{% if f.ads %}<h2>Anúncios</h2>
+<p>Oferecemos anúncios recompensados opcionais em troca de recompensas no jogo, com limite diário.</p>{% endif %}
+
+<h2>Uso adequado</h2>
+<p>Você concorda em não tentar fraudar compras, anúncios ou recompensas, nem alterar o app ou os serviços.</p>
+
+<h2>Conta</h2>
+<p>Você pode excluir sua conta a qualquer momento em {{ app.profile_path.pt }} &gt; "{{ app.delete_label.pt }}". Isso apaga o progresso e os itens virtuais.</p>
+
+<h2>Limitação de responsabilidade</h2>
+<p>O app é fornecido "como está". Faremos o possível para mantê-lo disponível, mas não garantimos funcionamento ininterrupto.</p>
+
+<h2>Contato</h2>
+<p><a href="mailto:{{ studio.email }}">{{ studio.email }}</a></p>

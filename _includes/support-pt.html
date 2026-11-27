@@ -1,0 +1,16 @@
+<h1>Suporte — {{ app.name }}</h1>
+<p>Precisa de ajuda com o {{ app.name }}? Fale com a gente pelo e-mail:</p>
+<p><strong><a href="mailto:{{ studio.email }}?subject={{ app.name | uri_escape }}">{{ studio.email }}</a></strong></p>
+<p>Respondemos o quanto antes. Para agilizar, diga qual é o app, conte o que aconteceu e, se puder, informe o modelo do aparelho, a versão do sistema (iOS ou Android) e a versão do app.</p>
+
+<h2>Perguntas frequentes</h2>
+{% if f.social_login %}<p><strong>Como salvo meu progresso?</strong><br>Em {{ app.profile_path.pt }}, entre com a sua conta Apple ou Google. Assim você recupera {{ app.recover.pt }} se trocar de aparelho.</p>{% endif %}
+{% if f.subscription %}<p><strong>Assinei em outro aparelho. Como recupero?</strong><br>Em {{ app.profile_path.pt }}, toque em "Restaurar compras". {{ app.virtual_items.pt | capitalize }} ficam na sua conta: entre com Apple ou Google para recuperá-los. Se algo continuar faltando, escreva para a gente.</p>
+<p><strong>Como cancelo a assinatura do {{ app.club_name.pt }}?</strong><br>No iPhone: Ajustes &gt; seu nome &gt; Assinaturas &gt; {{ app.name }}. No Android: Google Play &gt; Pagamentos e assinaturas &gt; Assinaturas. Excluir o app não cancela a assinatura.</p>{% endif %}
+<p><strong>Como excluo minha conta e meus dados?</strong><br>Em {{ app.profile_path.pt }}, toque em "{{ app.delete_label.pt }}". Veja também <a href="{{ '/' | append: app.slug | append: '/delete-account/' | relative_url }}">como excluir sua conta e seus dados</a>.</p>
+{% if f.photos %}<p><strong>Como salvo uma imagem na galeria?</strong><br>{{ app.photos_how.pt }} O app pede permissão de acesso às fotos apenas para gravar a imagem.</p>{% endif %}
+{% if f.ads %}<p><strong>Os anúncios não aparecem ou a recompensa não veio.</strong><br>Os anúncios recompensados têm limite diário. Verifique a conexão com a internet e tente de novo mais tarde.</p>{% endif %}
+{% if f.anonymous_account %}<p><strong>Perdi meu progresso.</strong><br>O progresso é salvo no aparelho e sincronizado quando você está conectado. Abra o app com internet por alguns instantes e escreva para a gente se o problema continuar.</p>{% endif %}
+{% for item in app.faq %}<p><strong>{{ item.q.pt }}</strong><br>{{ item.a.pt }}</p>{% endfor %}
+
+<p><a href="{{ '/' | append: app.slug | append: '/terms/' | relative_url }}">Termos de Uso</a> · <a href="{{ '/' | append: app.slug | append: '/privacy/' | relative_url }}">Política de Privacidade</a></p>

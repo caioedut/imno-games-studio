@@ -1,0 +1,66 @@
+# Dados do app. Tudo o que muda de um jogo para outro fica aqui; os textos das páginas
+# (privacidade, termos, suporte) ficam em _includes e escolhem os trechos pelas `features`.
+slug: quadrim
+name: Quadrim
+color: "#FF8A3D"
+kind:
+  pt: um jogo de pintar por números em pixel art
+  en: a pixel art paint-by-numbers game
+store_name:
+  pt: "Quadrim: Pintar e Colorir"
+  en: "Quadrim: Paint by Number"
+tagline:
+  pt: Pinte pixel a pixel e relaxe.
+  en: Paint pixel by pixel and relax.
+
+# Data mostrada em "Última atualização". Mude ao alterar o texto legal.
+updated:
+  privacy:
+    pt: 22 de novembro de 2026
+    en: November 22, 2026
+  terms:
+    pt: 22 de novembro de 2026
+    en: November 22, 2026
+
+# O que o app faz. Liga ou desliga os trechos de cada página.
+features:
+  anonymous_account: true # cria conta anônima ao abrir
+  social_login: true # vincular Apple ou Google
+  purchases: true # compra de itens virtuais
+  subscription: true # assinatura com renovação automática
+  trial_days: 3 # dias grátis do plano anual (apague se não houver)
+  ads: true # anúncios recompensados (AdMob)
+  photos: true # salva imagens na galeria
+  notifications: true # lembrete local
+  all_ages: true # jogo para todos os públicos
+
+club_name:
+  pt: Quadrim Clube
+  en: Quadrim Club
+progress:
+  pt: suas moedas, ferramentas, sequência diária e o progresso das obras
+  en: your coins, tools, daily streak and artwork progress
+recover:
+  pt: suas obras, moedas e ferramentas
+  en: your artworks, coins and tools
+virtual_items:
+  pt: moedas e ferramentas
+  en: coins and tools
+terms_game:
+  pt: As obras, o álbum e as ferramentas são para uso pessoal e recreativo.
+  en: The artworks, album and tools are for personal, recreational use.
+photos_what:
+  pt: suas pinturas concluídas
+  en: your finished paintings
+photos_how:
+  pt: Ao concluir uma obra, toque no botão de salvar.
+  en: When you finish an artwork, tap the save button.
+profile_path:
+  pt: Perfil
+  en: Profile
+delete_label:
+  pt: Excluir conta
+  en: Delete account
+
+# Perguntas extras do suporte (além das que saem das `features`).
+faq: []

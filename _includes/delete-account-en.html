@@ -1,0 +1,16 @@
+<h1>Delete account and data — {{ app.name }}</h1>
+<p>You can erase your {{ app.name }} account and its data at any time.</p>
+
+<h2>In the app (fastest)</h2>
+<ol>
+  <li>Open {{ app.name }}.</li>
+  <li>Go to {{ app.profile_path.en }}.</li>
+  <li>Tap "{{ app.delete_label.en }}" and confirm.</li>
+</ol>
+
+<h2>What is erased</h2>
+<p>We erase your progress, your {{ app.virtual_items.en }} and your account, including the link to Apple or Google, if any. This cannot be undone.</p>
+{% if f.purchases or f.subscription %}<p>Purchases made with Apple or Google remain in those stores' records, and deleting the account does not cancel subscriptions: cancel through the store (see <a href="{{ '/' | append: app.slug | append: '/support/' | relative_url }}">support</a>).</p>{% endif %}
+
+<h2>Without access to the app</h2>
+<p>If you cannot open the app, email <a href="mailto:{{ studio.email }}?subject={{ app.name | uri_escape }}%20-%20Delete%20account">{{ studio.email }}</a> with the app name and, if you signed in with Apple or Google, the email of that account. Anonymous accounts (no sign-in) can only be deleted from within the app, because we cannot verify who owns them.</p>

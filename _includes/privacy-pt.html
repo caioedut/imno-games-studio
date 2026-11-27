@@ -1,0 +1,38 @@
+<h1>Política de Privacidade — {{ app.name }}</h1>
+<p class="updated">Última atualização: {{ app.updated.privacy.pt }}</p>
+<p>O {{ app.name }} ("{{ app.store_name.pt }}") é {{ app.kind.pt }}, publicado pelo {{ studio.name }}. Esta política explica quais dados usamos e por quê.</p>
+
+<h2>Dados que coletamos</h2>
+<ul>
+  {% if f.anonymous_account %}<li><strong>Conta e progresso:</strong> ao abrir o app, criamos uma conta anônima. Guardamos um identificador, {{ app.progress.pt }}. Isso permite continuar de onde parou e recuperar o jogo.</li>{% endif %}
+  {% if f.social_login %}<li><strong>Login com Apple ou Google (opcional):</strong> se você vincular sua conta, recebemos o identificador e, conforme sua escolha, nome e e-mail fornecidos pelo provedor. Usamos apenas para manter sua conta e seu progresso.</li>{% endif %}
+  {% if f.purchases or f.subscription %}<li><strong>Compras e assinatura:</strong> processadas pela Apple ou pelo Google. Usamos o RevenueCat para validar compras{% if f.subscription %} e liberar a assinatura{% endif %}. Não temos acesso aos dados do seu cartão.</li>{% endif %}
+  {% if f.ads %}<li><strong>Anúncios:</strong> o app exibe anúncios recompensados do Google AdMob, que podem usar o identificador de publicidade do dispositivo. No iOS, só pedimos esse uso com a sua permissão (App Tracking Transparency). Você pode jogar normalmente se não permitir.</li>{% endif %}
+  {% if f.photos %}<li><strong>Fotos:</strong> o app só salva {{ app.photos_what.pt }} na galeria, quando você pede. Não lemos suas fotos.</li>{% endif %}
+  {% if f.notifications %}<li><strong>Notificações:</strong> o lembrete é local, no próprio aparelho.</li>{% endif %}
+</ul>
+
+<h2>Com quem compartilhamos</h2>
+<p>Usamos os serviços abaixo. Não vendemos seus dados.</p>
+<ul>
+  {% if f.anonymous_account %}<li>Supabase: armazenamento da conta e do progresso.</li>{% endif %}
+  {% if f.purchases or f.subscription %}<li>RevenueCat: compras.</li>{% endif %}
+  {% if f.ads %}<li>Google AdMob: anúncios.</li>{% endif %}
+  {% if f.social_login or f.purchases or f.subscription %}<li>Apple e Google: login e lojas de aplicativos.</li>{% endif %}
+</ul>
+
+<h2>Seus direitos</h2>
+<ul>
+  <li><strong>Excluir a conta:</strong> no app, em {{ app.profile_path.pt }}, use "{{ app.delete_label.pt }}". Apagamos seu progresso e sua conta. Veja <a href="{{ '/' | append: app.slug | append: '/delete-account/' | relative_url }}">como excluir sua conta e seus dados</a>.</li>
+  <li><strong>Outras solicitações</strong> (acesso, correção, dúvidas): fale com a gente pelo e-mail abaixo.</li>
+</ul>
+
+<h2>Crianças</h2>
+{% if f.all_ages %}<p>O {{ app.name }} é um jogo para todos os públicos. Não coletamos intencionalmente dados pessoais de crianças além do identificador anônimo da conta. Se você acredita que uma criança forneceu dados pessoais, fale com a gente para removê-los.</p>
+{% else %}<p>O {{ app.name }} não é direcionado a menores de 13 anos e não coletamos intencionalmente dados pessoais deles. Se você acredita que uma criança forneceu dados pessoais, fale com a gente para removê-los.</p>{% endif %}
+
+<h2>Alterações</h2>
+<p>Podemos atualizar esta política. A data no topo mostra a última versão.</p>
+
+<h2>Contato</h2>
+<p><a href="mailto:{{ studio.email }}">{{ studio.email }}</a></p>

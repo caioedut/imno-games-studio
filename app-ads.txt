@@ -1,0 +1,3 @@
+# Autoriza o Google AdMob a vender os anúncios dos apps do Imno Game Studio.
+# Uma linha por rede de anúncios; vale para todos os apps (mesma conta de editor).
+google.com, pub-3429183211308034, DIRECT, f08c47fec0942fa0

@@ -1,0 +1,16 @@
+<h1>Support — {{ app.name }}</h1>
+<p>Need help with {{ app.name }}? Contact us by email:</p>
+<p><strong><a href="mailto:{{ studio.email }}?subject={{ app.name | uri_escape }}">{{ studio.email }}</a></strong></p>
+<p>We reply as soon as we can. To speed things up, tell us which app it is, what happened and, if you can, your device model, system version (iOS or Android) and app version.</p>
+
+<h2>Frequently asked questions</h2>
+{% if f.social_login %}<p><strong>How do I save my progress?</strong><br>Go to {{ app.profile_path.en }} and sign in with your Apple or Google account. That way you can recover {{ app.recover.en }} if you change devices.</p>{% endif %}
+{% if f.subscription %}<p><strong>I subscribed on another device. How do I get it back?</strong><br>Go to {{ app.profile_path.en }} and tap "Restore purchases". {{ app.virtual_items.en | capitalize }} stay with your account: sign in with Apple or Google to recover them. If something is still missing, email us.</p>
+<p><strong>How do I cancel the {{ app.club_name.en }} subscription?</strong><br>On iPhone: Settings &gt; your name &gt; Subscriptions &gt; {{ app.name }}. On Android: Google Play &gt; Payments &amp; subscriptions &gt; Subscriptions. Deleting the app does not cancel the subscription.</p>{% endif %}
+<p><strong>How do I delete my account and data?</strong><br>Go to {{ app.profile_path.en }} and tap "{{ app.delete_label.en }}". See also <a href="{{ '/' | append: app.slug | append: '/delete-account/' | relative_url }}">how to delete your account and data</a>.</p>
+{% if f.photos %}<p><strong>How do I save an image to my gallery?</strong><br>{{ app.photos_how.en }} The app asks for photo access only to write the image.</p>{% endif %}
+{% if f.ads %}<p><strong>Ads do not show up or my reward did not arrive.</strong><br>Rewarded ads have a daily limit. Check your internet connection and try again later.</p>{% endif %}
+{% if f.anonymous_account %}<p><strong>I lost my progress.</strong><br>Progress is saved on your device and synced when you are online. Open the app with an internet connection for a moment and email us if the problem continues.</p>{% endif %}
+{% for item in app.faq %}<p><strong>{{ item.q.en }}</strong><br>{{ item.a.en }}</p>{% endfor %}
+
+<p><a href="{{ '/' | append: app.slug | append: '/terms/' | relative_url }}">Terms of Use</a> · <a href="{{ '/' | append: app.slug | append: '/privacy/' | relative_url }}">Privacy Policy</a></p>

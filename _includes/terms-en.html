@@ -1,0 +1,32 @@
+<h1>Terms of Use — {{ app.name }}</h1>
+<p class="updated">Last updated: {{ app.updated.terms.en }}</p>
+<p>By using {{ app.name }}, you agree to these terms. The app is published by {{ studio.name }}.</p>
+
+<h2>The game</h2>
+<p>{{ app.name }} is {{ app.kind.en }}. {{ app.terms_game.en }}</p>
+
+{% if f.purchases %}<h2>{{ app.virtual_items.en | capitalize }}</h2>
+<p>{{ app.virtual_items.en | capitalize }} are virtual in-game items with no cash value; they cannot be exchanged or transferred. Purchases are final and follow the refund rules of the Apple App Store and Google Play.</p>{% endif %}
+
+{% if f.subscription %}<h2>{{ app.club_name.en }} subscription</h2>
+<ul>
+  <li>The subscription renews automatically, monthly or annually. Prices are shown in the app before purchase.</li>
+  {% if f.trial_days %}<li>The annual plan may include a {{ f.trial_days }}-day free trial for new subscribers. If you do not cancel before the trial ends, you are charged automatically.</li>{% endif %}
+  <li>Payment is charged to your Apple or Google account upon purchase confirmation. The subscription renews automatically unless canceled at least 24 hours before the end of the current period.</li>
+  <li>To manage or cancel: in your Apple account Settings (Subscriptions) or in Google Play (Payments &amp; subscriptions). Deleting the app does not cancel the subscription.</li>
+</ul>{% endif %}
+
+{% if f.ads %}<h2>Ads</h2>
+<p>We offer optional rewarded ads in exchange for in-game rewards, with a daily limit.</p>{% endif %}
+
+<h2>Acceptable use</h2>
+<p>You agree not to attempt to defraud purchases, ads or rewards, or to tamper with the app or its services.</p>
+
+<h2>Account</h2>
+<p>You can delete your account at any time in {{ app.profile_path.en }} &gt; "{{ app.delete_label.en }}". This erases your progress and virtual items.</p>
+
+<h2>Limitation of liability</h2>
+<p>The app is provided "as is". We will do our best to keep it available, but we do not guarantee uninterrupted operation.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:{{ studio.email }}">{{ studio.email }}</a></p>

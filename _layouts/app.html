@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% assign app = site.data.apps[page.app] %}{% assign studio = site.data.studio %}{% assign f = app.features %}
+{% assign langs = 'pt,en' | split: ',' %}{% for lang in langs %}
+<article class="doc l l-{{ lang }}" lang="{{ lang }}">
+  <h1>{{ app.name }}</h1>
+  <p class="lead">{{ app.store_name[lang] }}</p>
+  <p>{{ app.tagline[lang] }}</p>
+  <ul class="links">
+    <li><a href="{{ '/' | append: app.slug | append: '/support/' | relative_url }}">{% if lang == 'pt' %}Suporte{% else %}Support{% endif %}</a></li>
+    <li><a href="{{ '/' | append: app.slug | append: '/terms/' | relative_url }}">{% if lang == 'pt' %}Termos de Uso{% else %}Terms of Use{% endif %}</a></li>
+    <li><a href="{{ '/' | append: app.slug | append: '/privacy/' | relative_url }}">{% if lang == 'pt' %}Política de Privacidade{% else %}Privacy Policy{% endif %}</a></li>
+    <li><a href="{{ '/' | append: app.slug | append: '/delete-account/' | relative_url }}">{% if lang == 'pt' %}Excluir conta e dados{% else %}Delete account and data{% endif %}</a></li>
+  </ul>
+</article>
+{% endfor %}
