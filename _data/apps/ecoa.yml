@@ -1,0 +1,59 @@
+# Dados do app. Tudo o que muda de um jogo para outro fica aqui; os textos das páginas
+# (privacidade, termos, suporte) ficam em _includes e escolhem os trechos pelas `features`.
+slug: ecoa
+name: Ecoa
+color: "#7A5ED6"
+kind:
+  pt: um jogo de mistério em que você rebobina o tempo
+  en: a mystery game where you rewind time
+store_name:
+  pt: "Ecoa: Mistério ao Contrário"
+  en: "Ecoa: Backwards Mystery"
+tagline:
+  pt: Desfaça o caos e descubra a verdade.
+  en: Undo the chaos and uncover the truth.
+
+# Data mostrada em "Última atualização". Mude ao alterar o texto legal.
+updated:
+  privacy:
+    pt: 27 de novembro de 2026
+    en: November 27, 2026
+  terms:
+    pt: 27 de novembro de 2026
+    en: November 27, 2026
+
+# O que o app faz. Liga ou desliga os trechos de cada página.
+features:
+  anonymous_account: true # cria conta anônima ao abrir
+  social_login: true # vincular Apple ou Google
+  purchases: true # compra de itens virtuais
+  subscription: true # assinatura com renovação automática
+  ads: true # anúncios recompensados (AdMob)
+  photos: false # não salva imagens na galeria
+  notifications: true # lembrete local
+  all_ages: true # jogo para todos os públicos
+
+club_name:
+  pt: Ecoa Clube
+  en: Ecoa Club
+progress:
+  pt: suas moedas, power-ups, sequência diária e as cenas desvendadas
+  en: your coins, power-ups, daily streak and solved scenes
+recover:
+  pt: suas cenas desvendadas, moedas e power-ups
+  en: your solved scenes, coins and power-ups
+virtual_items:
+  pt: moedas e power-ups
+  en: coins and power-ups
+terms_game:
+  pt: Os capítulos, as cenas e as histórias são para uso pessoal e recreativo.
+  en: The chapters, scenes and stories are for personal, recreational use.
+profile_path:
+  pt: Perfil
+  en: Profile
+delete_label:
+  pt: Excluir conta
+  en: Delete account
+
+# Perguntas extras do suporte (além das que saem das `features`).
+faq: []
