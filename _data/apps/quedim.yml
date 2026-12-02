@@ -1,0 +1,65 @@
+# Dados do app. Tudo o que muda de um jogo para outro fica aqui; os textos das páginas
+# (privacidade, termos, suporte) ficam em _includes e escolhem os trechos pelas `features`.
+slug: quedim
+name: Quedim
+color: "#4F46E5"
+kind:
+  pt: um jogo de queda infinita com uma geleca
+  en: an endless-fall game with a jelly slime
+store_name:
+  pt: "Quedim: Queda Infinita"
+  en: "Quedim: Endless Fall"
+tagline:
+  pt: Caia o mais fundo que puder.
+  en: Fall as deep as you can.
+
+# Data mostrada em "Última atualização". Mude ao alterar o texto legal.
+updated:
+  privacy:
+    pt: 27 de novembro de 2026
+    en: November 27, 2026
+  terms:
+    pt: 27 de novembro de 2026
+    en: November 27, 2026
+
+# O que o app faz. Liga ou desliga os trechos de cada página.
+features:
+  anonymous_account: true # cria conta anônima ao abrir
+  social_login: true # vincular Apple ou Google
+  purchases: true # compra de itens virtuais
+  subscription: true # assinatura com renovação automática
+  ads: true # anúncios recompensados (AdMob)
+  photos: true # salva imagens na galeria (cartão de recorde)
+  notifications: true # lembrete local
+  all_ages: true # jogo para todos os públicos
+
+club_name:
+  pt: Quedim Clube
+  en: Quedim Club
+progress:
+  pt: suas moedas, power-ups, sequência diária e seus recordes de profundidade
+  en: your coins, power-ups, daily streak and depth records
+recover:
+  pt: seus recordes, moedas e power-ups
+  en: your records, coins and power-ups
+virtual_items:
+  pt: moedas, power-ups e skins
+  en: coins, power-ups and skins
+terms_game:
+  pt: O mascote, as skins e os power-ups são para uso pessoal e recreativo.
+  en: The mascot, skins and power-ups are for personal, recreational use.
+photos_what:
+  pt: seus recordes e resultados
+  en: your records and results
+photos_how:
+  pt: Ao terminar uma partida, toque no botão de salvar.
+  en: When a run ends, tap the save button.
+profile_path:
+  pt: Perfil
+  en: Profile
+delete_label:
+  pt: Excluir conta
+  en: Delete account
+
+# Perguntas extras do suporte (além das que saem das `features`).
+faq: []
