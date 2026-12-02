@@ -16,11 +16,11 @@ tagline:
 # Data mostrada em "Última atualização". Mude ao alterar o texto legal.
 updated:
   privacy:
-    pt: 27 de novembro de 2026
-    en: November 27, 2026
+    pt: 2 de dezembro de 2026
+    en: December 2, 2026
   terms:
-    pt: 27 de novembro de 2026
-    en: November 27, 2026
+    pt: 2 de dezembro de 2026
+    en: December 2, 2026
 
 # O que o app faz. Liga ou desliga os trechos de cada página.
 features:
@@ -31,6 +31,7 @@ features:
   ads: true # anúncios recompensados (AdMob)
   photos: true # salva imagens na galeria (cartão de recorde)
   notifications: true # lembrete local
+  friends: true # amigos (código) e Disputa: nome, foto e geleca visíveis para amigos
   all_ages: true # jogo para todos os públicos
 
 club_name:

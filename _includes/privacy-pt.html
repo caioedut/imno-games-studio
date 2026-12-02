@@ -10,6 +10,7 @@
   {% if f.ads %}<li><strong>Anúncios:</strong> o app exibe anúncios recompensados do Google AdMob, que podem usar o identificador de publicidade do dispositivo. No iOS, só pedimos esse uso com a sua permissão (App Tracking Transparency). Você pode jogar normalmente se não permitir.</li>{% endif %}
   {% if f.photos %}<li><strong>Fotos:</strong> o app só salva {{ app.photos_what.pt }} na galeria, quando você pede. Não lemos suas fotos.</li>{% endif %}
   {% if f.notifications %}<li><strong>Notificações:</strong> o lembrete é local, no próprio aparelho.</li>{% endif %}
+  {% if f.friends %}<li><strong>Amigos e Disputa:</strong> cada jogador tem um código de amigo. Quem tem o seu código pode pedir amizade. Seus amigos veem seu nome, sua foto, seu código e a geleca que você usa (cor e acessórios). Quem você bloqueia deixa de ver você. Na Disputa, os jogadores da sala veem, durante a partida, a posição da sua geleca e a sua pontuação final. Guardamos a lista de amigos, os pedidos e as salas abertas para o recurso funcionar.</li>{% endif %}
 </ul>
 
 <h2>Com quem compartilhamos</h2>
@@ -19,6 +20,7 @@
   {% if f.purchases or f.subscription %}<li>RevenueCat: compras.</li>{% endif %}
   {% if f.ads %}<li>Google AdMob: anúncios.</li>{% endif %}
   {% if f.social_login or f.purchases or f.subscription %}<li>Apple e Google: login e lojas de aplicativos.</li>{% endif %}
+  {% if f.friends %}<li>Outros jogadores: seus amigos e os jogadores da sala da Disputa veem os dados descritos em "Amigos e Disputa".</li>{% endif %}
 </ul>
 
 <h2>Seus direitos</h2>

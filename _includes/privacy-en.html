@@ -10,6 +10,7 @@
   {% if f.ads %}<li><strong>Ads:</strong> the app shows rewarded ads from Google AdMob, which may use the device advertising identifier. On iOS we only ask for this with your permission (App Tracking Transparency). You can play normally if you decline.</li>{% endif %}
   {% if f.photos %}<li><strong>Photos:</strong> the app only saves {{ app.photos_what.en }} to your gallery, when you ask. We do not read your photos.</li>{% endif %}
   {% if f.notifications %}<li><strong>Notifications:</strong> the reminder is local, on your device.</li>{% endif %}
+  {% if f.friends %}<li><strong>Friends and Race:</strong> each player has a friend code. Anyone with your code can send you a friend request. Your friends see your name, your photo, your code and the slime you are using (color and accessories). People you block can no longer see you. In a Race, the players in the room see, during the match, the position of your slime and your final score. We store the friends list, requests and open rooms so the feature works.</li>{% endif %}
 </ul>
 
 <h2>Who we share data with</h2>
@@ -19,6 +20,7 @@
   {% if f.purchases or f.subscription %}<li>RevenueCat: purchases.</li>{% endif %}
   {% if f.ads %}<li>Google AdMob: ads.</li>{% endif %}
   {% if f.social_login or f.purchases or f.subscription %}<li>Apple and Google: sign-in and app stores.</li>{% endif %}
+  {% if f.friends %}<li>Other players: your friends and the players in your Race room see the data described under "Friends and Race".</li>{% endif %}
 </ul>
 
 <h2>Your rights</h2>
