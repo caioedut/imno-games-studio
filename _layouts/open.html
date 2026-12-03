@@ -9,11 +9,11 @@ layout: default
   <p class="lead">{{ texts.lead[lang] }}</p>
   <p class="invite-code" data-code>—</p>
   <p><a class="btn" data-open-app href="{{ app.slug }}://{{ page.kind }}/">{% if lang == 'pt' %}Abrir no {{ app.name }}{% else %}Open in {{ app.name }}{% endif %}</a></p>
-  {% if links.ios or links.android %}
+  {% if links.ios != blank or links.android != blank %}
   <p class="soft">{% if lang == 'pt' %}Ainda não tem o jogo? Baixe e depois toque em "Abrir".{% else %}Don't have the game yet? Download it, then tap "Open".{% endif %}</p>
   <p>
-    {% if links.ios %}<a class="btn alt" href="{{ links.ios }}">App Store</a>{% endif %}
-    {% if links.android %}<a class="btn alt" href="{{ links.android }}">Google Play</a>{% endif %}
+    {% if links.ios != blank %}<a class="btn alt" href="{{ links.ios }}">App Store</a>{% endif %}
+    {% if links.android != blank %}<a class="btn alt" href="{{ links.android }}">Google Play</a>{% endif %}
   </p>
   {% else %}
   <p class="soft">{% if lang == 'pt' %}O jogo ainda não está nas lojas. Com ele instalado, toque em "Abrir".{% else %}The game isn't in the stores yet. Once installed, tap "Open".{% endif %}</p>
