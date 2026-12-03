@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% assign app = site.data.apps[page.app] %}{% assign links = app.store_links %}
+{% assign texts = site.data.invites[page.kind] %}
+{% assign langs = 'pt,en' | split: ',' %}{% for lang in langs %}
+<article class="doc l l-{{ lang }} invite" lang="{{ lang }}" data-open="{{ app.slug }}://{{ page.kind }}/">
+  <h1>{{ texts.title[lang] }}</h1>
+  <p class="lead">{{ texts.lead[lang] }}</p>
+  <p class="invite-code" data-code>—</p>
+  <p><a class="btn" data-open-app href="{{ app.slug }}://{{ page.kind }}/">{% if lang == 'pt' %}Abrir no {{ app.name }}{% else %}Open in {{ app.name }}{% endif %}</a></p>
+  {% if links.ios or links.android %}
+  <p class="soft">{% if lang == 'pt' %}Ainda não tem o jogo? Baixe e depois toque em "Abrir".{% else %}Don't have the game yet? Download it, then tap "Open".{% endif %}</p>
+  <p>
+    {% if links.ios %}<a class="btn alt" href="{{ links.ios }}">App Store</a>{% endif %}
+    {% if links.android %}<a class="btn alt" href="{{ links.android }}">Google Play</a>{% endif %}
+  </p>
+  {% else %}
+  <p class="soft">{% if lang == 'pt' %}O jogo ainda não está nas lojas. Com ele instalado, toque em "Abrir".{% else %}The game isn't in the stores yet. Once installed, tap "Open".{% endif %}</p>
+  {% endif %}
+  <p class="soft">{{ texts.manual[lang] }}</p>
+</article>
+{% endfor %}
+<script>
+  (function () {
+    var m = location.search.match(/[?&]c=([A-Za-z0-9]{3,12})/);
+    var code = m ? m[1].toUpperCase() : '';
+    document.querySelectorAll('.invite').forEach(function (el) {
+      el.querySelector('[data-code]').textContent = code || '—';
+      if (!code) { el.querySelector('[data-open-app]').style.display = 'none'; return; }
+      el.querySelector('[data-open-app]').href = el.getAttribute('data-open') + code;
+    });
+    // Tenta abrir o app sozinho; se não abrir, a página continua com os botões.
+    if (code && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      var first = document.querySelector('.invite');
+      setTimeout(function () { location.href = first.getAttribute('data-open') + code; }, 300);
+    }
+  })();
+</script>

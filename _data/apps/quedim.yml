@@ -8,10 +8,15 @@ kind:
   en: an endless-fall game with a jelly slime
 store_name:
   pt: "Quedim: Queda Infinita"
-  en: "Quedim: Endless Fall"
+  en: "Quedim: Slime Freefall"
 tagline:
   pt: Caia o mais fundo que puder.
   en: Fall as deep as you can.
+
+# Links das lojas (preencher depois de publicar); aparecem na página de convite.
+store_links:
+  ios: ""
+  android: ""
 
 # Data mostrada em "Última atualização". Mude ao alterar o texto legal.
 updated:

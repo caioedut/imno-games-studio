@@ -1,0 +1,21 @@
+# Textos das páginas de convite (/quedim/amigo/?c=CÓDIGO e /quedim/sala/?c=CÓDIGO).
+amigo:
+  title:
+    pt: Convite de amigo
+    en: Friend invite
+  lead:
+    pt: Alguém quer ser seu amigo no Quedim. Código de amigo:
+    en: Someone wants to be your friend in Quedim. Friend code:
+  manual:
+    pt: Se o botão não abrir o jogo, abra o Quedim, vá em Perfil → Amigos e digite o código.
+    en: If the button doesn't open the game, open Quedim, go to Profile → Friends and type the code.
+sala:
+  title:
+    pt: Convite para a Disputa
+    en: Race invite
+  lead:
+    pt: Você foi chamado para uma Disputa no Quedim. Código da sala:
+    en: You've been invited to a Quedim race. Room code:
+  manual:
+    pt: Se o botão não abrir o jogo, abra o Quedim, toque em Disputa e digite o código da sala.
+    en: If the button doesn't open the game, open Quedim, tap Race and type the room code.
